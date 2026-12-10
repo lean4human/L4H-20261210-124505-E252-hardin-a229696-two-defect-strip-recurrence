@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-124505-E252-hardin-a229696-two-defect-strip-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $3\\times n$ arrays of colours $0,1,2$ with exactly two monochromatic bonds and with colours introduced in the order $0,1,2$ when read row by row from left to right, starting with the top row. Equivalently, each occurrence of a colour has an earlier occurrence of each smaller colour. A colouring may use fewer than three colours. A bond joins $(i,j)$ to $(i,j+1)$ or $(i,j+1)$ to $(i+1,j)$ whenever both cells lie in the array. The conjectural recurrence recorded by Hardin holds over the integers for every $n\\ge 11$.\n\n$$a(n)=15a(n-1)-81a(n-2)+185a(n-3)-162a(n-4)+60a(n-5)-8a(n-6).$$",
+          "title": "Hardin’s empirical recurrence for the two-defect strip in OEIS A229696",
+          "value": "The recurrence determines each count from length $11$ onward from the six preceding counts, avoiding a fresh enumeration of colourings at each length."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足以下条件的 $3\\times n$ 阵列数。每格填入颜色 $0,1,2$ 之一，恰有两条边的两端同色。从第一行起按行从左到右读，颜色按 $0,1,2$ 的顺序首次出现。等价地，每次读到某颜色时，每种更小的颜色都已出现过。阵列可以只使用其中一部分颜色。边只连接 $(i,j)$ 与 $(i,j+1)$，或 $(i,j+1)$ 与 $(i+1,j)$，并且两端都须在阵列内。Hardin 记录的经验递推式对每个 $n\\ge 11$ 在整数中成立。\n\n$$a(n)=15a(n-1)-81a(n-2)+185a(n-3)-162a(n-4)+60a(n-5)-8a(n-6).$$",
+          "title": "Hardin 在 OEIS A229696 中的两缺陷条带计数递推式",
+          "value": "从长度 $11$ 起，每项计数都由前六项决定，无需对每种长度重新枚举着色。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A229696, FORMULA, the line beginning “Empirical”. NAME specifies the arrays. The first number in OFFSET gives the starting index 1.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin supplied the OEIS entry and its empirical recurrence. The cited TrureTuring result proves that recurrence for the same row-major normalized count at every index from 11 onward.",
+        "revision": "d44812339ec8692994a5c1de9279a0fa8c261383",
+        "sha256": "2b7eb5869ab8a3889f1a48d4af8cf63d7748cf3dd6f923ba1153e5af85bbfa37"
+      },
+      "state": "preparing",
+      "target_digest": "cb724e92e893d44612061f763e7d2bed2d4e897e0a919dd6212a61b94cb6c32f"
+    }
+  }
 }
