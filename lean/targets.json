@@ -24,6 +24,30 @@
           "value": "从长度 $11$ 起，每项计数都由前六项决定，无需对每种长度重新枚举着色。"
         }
       },
+      "review": {
+        "boundary_cases": "The within-column bond set is empty. The list terminates at the last column so the boundary is open. The minimum recurrence input length is five at t=0.",
+        "correspondence": {
+          "conclusion": "The integer equality has precisely the six signed coefficients and corresponding lagged counts in the original formula.",
+          "correspondence": "The frozen README, accepted decoded request and local Target.lean agree. Setting n=t+11 gives the exact source range and the seven exact indices.",
+          "definitions": "All arrays are maps Fin 3 × Fin n → Fin 3. The local definitions count the five types of adjacent-column bonds and impose row-major canonical colour introduction.",
+          "hypotheses": "Exactly two equal-colour bonds, open array boundaries and row-major initial colour labels are encoded by the finite set filter. The formula uses lengths at least eleven.",
+          "reviewer": "site-review-LW9ZVREl8UAfPfxz4r_S9h7VunU9FeoCsRVKkEs7Gdc",
+          "scope": "The single empirical recurrence of A229696 is covered in full. Related A229697 and A229698 concern different row counts, while A229588 and A229589 concern one defect. No recurrence-minimality or infinite-strip claim is present.",
+          "source_statement": "OEIS A229696 NAME, OFFSET and FORMULA identify the three-row two-defect count, positive offset and empirical six-term recurrence for n>10."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the array count locally. The solution separately imports the fixed TrureTuring declaration at 1161e97e2525bf5f234321685d4420c8c52f30a4. Server elaboration and paper-proof CI check the actual application.",
+        "domains": "Finite arrays with three available colour labels and n columns. The count is natural, while the recurrence is an equality over integers at all natural parameters t.",
+        "evidence": {
+          "audit_sha256": "93ec38e575a9d03f8cde8eb3bbd04861fce6b859dcde292cfdc2434f7506b0da",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b353a54377968132579e7952034494db35377dffa689c135ebe981fe5896a699"
+        },
+        "nonvacuity": "The source lists accepted length-three arrays and positive counts, and t=0 is an actual instance of the recurrence. The proposition has no antecedent that could make its equality vacuous.",
+        "preparer": "site-publication-d44812339ec8692994a5c1de9279a0fa8c261383",
+        "reviewer": "site-review-LW9ZVREl8UAfPfxz4r_S9h7VunU9FeoCsRVKkEs7Gdc",
+        "source_sha256": "2b7eb5869ab8a3889f1a48d4af8cf63d7748cf3dd6f923ba1153e5af85bbfa37",
+        "target_digest": "cb724e92e893d44612061f763e7d2bed2d4e897e0a919dd6212a61b94cb6c32f"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "d44812339ec8692994a5c1de9279a0fa8c261383",
         "sha256": "2b7eb5869ab8a3889f1a48d4af8cf63d7748cf3dd6f923ba1153e5af85bbfa37"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cb724e92e893d44612061f763e7d2bed2d4e897e0a919dd6212a61b94cb6c32f"
     }
   }

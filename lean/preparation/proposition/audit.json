@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length one has three cells and no bonds, so the accepted count is zero as in the original list. Length zero is outside the source indexing and is unused by the proposition.",
+      "clause": "array-domain",
+      "conclusion": "The natural cardinality is the same a(n) used at all seven positions of the source recurrence.",
+      "definitions": "The array type Fin 3 × Fin n → Fin 3 assigns one of three colours independently to every row and column cell; univ.filter.card gives the cardinality.",
+      "dependencies": "The finite product, finite function enumeration, filter and cardinality come from Mathlib. The target states its own defect and normalization definitions.",
+      "hypotheses": "The remaining filters are precisely the exact defect budget and the row-major canonical normalization; no surjectivity condition restricts the colour map.",
+      "nonvacuity": "The finite function space is inhabited for each length, and the source lists actual accepted arrays for length three. Zero counts are meaningful cardinalities.",
+      "quantifiers": "The counting function takes any natural length, and the recurrence uses every positive length from eleven onward.",
+      "scope_and_credit": "The OEIS NAME at source.html line 131 specifies three rows and the three available colours. The archive statement echo at lines 32–36 preserves that literal count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last column has no successor, and the empty-list tail has zero defects. There are no wrap-around edges or vertical edges.",
+      "clause": "bond-geometry",
+      "conclusion": "The geometry therefore contains exactly the horizontal and antidiagonal bonds of the NAME and the frozen endpoint description.",
+      "definitions": "The equal-index pairs are horizontal; the ordered pairs (1,0) and (2,1) connect the lower row of the current column to the upper row of the next column. The within-column set is empty.",
+      "dependencies": "The local bond-pair sets and the tail recursion fix adjacency using only finite sets and lists from Mathlib.",
+      "hypotheses": "Both column entries are present in the finite list and both row indices lie in Fin 3. These conditions implement the source open boundaries.",
+      "nonvacuity": "At length at least two there are five bonds per adjacent pair of columns, so an exact budget of two is a genuine constraint on the array.",
+      "quantifiers": "For every pair of consecutive columns the three horizontal and two antidiagonal bonds are included exactly once by the sweep along List.ofFn.",
+      "scope_and_credit": "The original NAME specifies horizontally and antidiagonally connected arrays. The pinned Hardin archive line 26 explicitly identifies the same endpoints and absence of periodic or vertical bonds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no first or last wrap-around contribution. Empty within-column sets contribute zero and a missing next column ends the sum.",
+      "clause": "exact-defects",
+      "conclusion": "Equality to two expresses exactly two monochromatic bonds, as required by the phrase exactly two mistakes in the NAME.",
+      "definitions": "hardin229696BondDefects filters row pairs by equality of their endpoint colours and counts them. The full and tail functions sum these counts across the columns.",
+      "dependencies": "The local equality filter uses decidable equality of Fin 3 and natural arithmetic for the number of bonds before the recurrence casts counts to integers.",
+      "hypotheses": "The accepted array must have a total defect count equal to the natural number two, simultaneously with the normalization predicate.",
+      "nonvacuity": "The OEIS EXAMPLE at lines 257–263 displays accepted length-three arrays and the sequence data include positive counts, so the exact budget is realized.",
+      "quantifiers": "The filter tests each array in the finite function space by counting each of its specified bonds across the full length.",
+      "scope_and_credit": "The defect interpretation is recorded explicitly in the pinned archive line 26. The result concerns the exact budget two for this lattice geometry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The earliest occupied cell must have colour zero. A smaller colour cannot first appear later than a larger one, and an unused largest colour imposes no additional condition.",
+      "clause": "row-major-normalization",
+      "conclusion": "The first appearances of the used colours form an initial segment of 0,1,2 in row-major order, which is precisely the frozen description.",
+      "definitions": "finProdFinEquiv orders Fin 3 × Fin n by the row-major rank i*n+j; LinearOrder.lift' uses that order in the very same canonical predicate.",
+      "dependencies": "The finite product equivalence supplies the order, and the finite predicates are decidable. Column-oriented defect enumeration does not change the canonical cell order.",
+      "hypotheses": "The predicate is conjoined with the exact defect filter. The condition does not demand that every available colour occur, so palettes with unused larger labels are allowed.",
+      "nonvacuity": "The finite order always allows canonical representatives of colour patterns. The original example arrays demonstrate the required first-appearance ordering.",
+      "quantifiers": "For each cell p and every available colour b smaller than A p, the canonical predicate requires an earlier cell q having colour b.",
+      "scope_and_credit": "The source NAME uses row-major 0..2 introduction. The fixed archive line 35 describes the same finProdFinEquiv rank and canonical filter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t=0 the left index is eleven and the smallest prior index is five. Thus all recurrence inputs are in the stated positive domain, even at the first case.",
+      "clause": "index-range",
+      "conclusion": "Every length demanded by the original recurrence appears in the proposition, beginning with eleven and including all later lengths.",
+      "definitions": "The index n of the OEIS sequence is the number of columns. The Lean length parameter t+11 represents the identical index.",
+      "dependencies": "Natural addition represents the source range without subtraction on indices; the equality separately uses integer-valued arithmetic.",
+      "hypotheses": "The offset one fixes the intended positive domain. The formula threshold n>10 in the source is equivalent to n≥11 for integer indices.",
+      "nonvacuity": "The natural parameter type includes zero and all successors, so the universal statement has infinitely many concrete instances.",
+      "quantifiers": "The natural t is universally quantified, so n=t+11 runs through every integer n at least eleven with no finite upper bound.",
+      "scope_and_credit": "OFFSET at source.html line 184 is 1,2 and FORMULA at line 241 states n>10. The frozen assumptions reproduce the relevant first offset and exact threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t=0 the arguments are 11,10,9,8,7,6,5. No natural subtraction truncation or out-of-range sequence term is used.",
+      "clause": "integer-recurrence",
+      "conclusion": "The coefficients in order from lag one to six are 15, -81, 185, -162, 60, -8, with the exact equality and sign pattern of the original FORMULA.",
+      "definitions": "Each a(n-k) is the literal normalized count at length t+11-k; the seven terms are the same counting function defined above.",
+      "dependencies": "The target depends on its finite array count and integer arithmetic. The cited fixed result has the same universally quantified equality after renaming the parameter and count.",
+      "hypotheses": "The counts are natural cardinalities but the recurrence has negative coefficients. The integer cast on the left fixes the equality and the right arithmetic in ℤ.",
+      "nonvacuity": "The source entry includes values through the first claimed recurrence index, and the proposition demands the same equality for arbitrarily large lengths.",
+      "quantifiers": "The displayed equality must hold for every natural t, equivalently for every integer length n=t+11 in the stated range.",
+      "scope_and_credit": "Hardin records the formula as empirical on source.html line 241. The pinned TrureTuring result at lines 92–95 proves the recurrence itself; minimality and other geometries are outside the registered proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b353a54377968132579e7952034494db35377dffa689c135ebe981fe5896a699",
+  "repository": "lean4human/L4H-20261210-124505-E252-hardin-a229696-two-defect-strip-recurrence",
+  "reviewer_operation": "site-review-LW9ZVREl8UAfPfxz4r_S9h7VunU9FeoCsRVKkEs7Gdc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the complete archived OEIS A229696 entry (NAME line 131, OFFSET line 184, FORMULA line 241, EXAMPLE lines 257–263, AUTHOR line 336) with the frozen manuscript and Target.lean. The entry contains exactly one empirical recurrence. All substantive counting conditions, the positive indexing, the entire infinite recurrence range, and all six signed coefficients are covered by the six clauses. Related entries are distinct widths or defect budgets and do not supply extra hypotheses for A229696. The pinned theorem and attribution are separate from the original empirical formula.",
+  "source_digest": "2b7eb5869ab8a3889f1a48d4af8cf63d7748cf3dd6f923ba1153e5af85bbfa37",
+  "target_id": "proposition"
+}
