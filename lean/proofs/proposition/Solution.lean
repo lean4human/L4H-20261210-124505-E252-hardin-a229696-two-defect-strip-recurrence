@@ -36,7 +36,7 @@ private theorem hardin229696_count_eq (n : ℕ) :
   unfold hardin229696Count HardinA229696Strip.a
   apply congrArg Finset.card
   ext A
-  simp only [Finset.mem_filter, Finset.mem_univ, true_and,
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq,
     hardin229696_defects_eq, within_eq, between_eq,
     hardin229696Canonical, HardinA233177Canonical.Canonical]
 
